@@ -1,0 +1,152 @@
+basePath: /
+definitions:
+  produk.Produk:
+    properties:
+      harga:
+        type: number
+      id:
+        type: integer
+      nama:
+        type: string
+      stok:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Ini adalah contoh API Golang dengan Swagger dan Gin.
+  title: API Demo dengan Swagger
+  version: "1.0"
+paths:
+  /produk:
+    get:
+      description: Menampilkan semua produk yang ada di database
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/produk.Produk'
+            type: array
+      summary: Ambil semua produk
+      tags:
+      - Produk
+    post:
+      consumes:
+      - application/json
+      description: Membuat produk baru
+      parameters:
+      - description: Data Produk
+        in: body
+        name: produk
+        required: true
+        schema:
+          $ref: '#/definitions/produk.Produk'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/produk.Produk'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Tambah produk baru
+      tags:
+      - Produk
+  /produk/{id}:
+    delete:
+      description: Menghapus produk berdasarkan ID
+      parameters:
+      - description: ID Produk
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Hapus produk
+      tags:
+      - Produk
+    get:
+      description: Menampilkan detail produk berdasarkan ID
+      parameters:
+      - description: ID Produk
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/produk.Produk'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Ambil produk berdasarkan ID
+      tags:
+      - Produk
+    put:
+      consumes:
+      - application/json
+      description: Mengupdate data produk berdasarkan ID
+      parameters:
+      - description: ID Produk
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Data Produk Baru
+        in: body
+        name: produk
+        required: true
+        schema:
+          $ref: '#/definitions/produk.Produk'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/produk.Produk'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update produk
+      tags:
+      - Produk
+swagger: "2.0"
